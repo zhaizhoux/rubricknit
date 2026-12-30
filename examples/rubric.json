@@ -1,0 +1,31 @@
+{
+  "name": "support-v2-calibrated",
+  "task_description": "Evaluate grounded customer support answers against retrieved policy docs.",
+  "scale_min": 1,
+  "scale_max": 3,
+  "require_reasoning_first": true,
+  "tie_breaker_rule": "When evidence is ambiguous between two adjacent levels, assign the lower score.",
+  "criteria": [
+    {
+      "name": "factual_grounding",
+      "weight": 0.6,
+      "hard_gate": true,
+      "description": "Verify every policy number, refund window, and URL matches the retrieved context verbatim without unsupported claims.",
+      "anchors": {
+        "1": "Contains any fabricated policy claim, wrong number, or broken URL not in context.",
+        "2": "All claims match context but omits one required exception or condition.",
+        "3": "Every claim, number, and exception strictly matches the retrieved policy context."
+      }
+    },
+    {
+      "name": "actionable_resolution",
+      "weight": 0.4,
+      "description": "Check whether the response gives concrete next steps or required customer inputs directly answering the ticket.",
+      "anchors": {
+        "1": "Fails to answer the customer question or deflects without next steps.",
+        "2": "Answers the core question partially but leaves out one concrete step.",
+        "3": "Directly answers the ticket with exact, self-contained next steps."
+      }
+    }
+  ]
+}
